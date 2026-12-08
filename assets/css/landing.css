@@ -1,0 +1,531 @@
+/* Complementos específicos da landing page — mantendo 100% os tokens do Open Design System */
+
+:root {
+  --header-offset: 112px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+}
+
+/* Hero art + Duo Frame */
+.hero-grid {
+  gap: 48px;
+}
+
+.hero-art {
+  padding: 38px 24px 72px;
+}
+
+.hero-art .annot-tl,
+.hero-art .annot-tr {
+  top: 12px;
+}
+
+.hero-art .annot-bl,
+.hero-art .annot-br {
+  bottom: 14px;
+}
+
+.duo-frame {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  background: var(--bone);
+  border: 1px solid var(--line);
+}
+
+.duo-portrait {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: var(--paper-dark);
+  aspect-ratio: 3 / 4;
+}
+
+.duo-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: contrast(1.02) saturate(0.94);
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.duo-portrait:hover img {
+  transform: scale(1.03);
+}
+
+.duo-portrait figcaption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 10px;
+  background: rgba(21, 20, 15, 0.86);
+  color: var(--bone);
+  border: 1px solid rgba(247, 241, 222, 0.16);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.duo-portrait figcaption strong {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.duo-portrait figcaption span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--coral-soft);
+}
+
+/* Marquee editorial simples (sem dependências) */
+.wire {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-warm);
+  padding: 14px 0;
+  overflow: hidden;
+}
+
+@media (min-width: 981px) {
+  .wire {
+    margin: 0 36px;
+  }
+}
+
+.wire-track {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  animation: wire-marquee 38s linear infinite;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.wire-track:hover {
+  animation-play-state: paused;
+}
+
+.wire-track .sep {
+  color: var(--coral);
+}
+
+@keyframes wire-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Painel visual da seção Capabilities (substitui imagem genérica por placa clínica editorial) */
+.clinical-plate {
+  background: var(--bone);
+  border: 1px solid var(--line);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clinical-plate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.clinical-plate-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.clinical-plate-list li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.clinical-plate-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.clinical-plate-list .idx {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--coral);
+  padding-top: 2px;
+}
+
+.clinical-plate-list strong {
+  display: block;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.clinical-plate-list span {
+  font-size: 13.5px;
+  color: var(--ink-mute);
+  line-height: 1.45;
+}
+
+/* Evita colisão entre ribbon coral e cantoneira inferior em capabilities-art */
+.capabilities-art {
+  padding-bottom: 44px;
+}
+
+.capabilities-art .corner.br {
+  display: none;
+}
+
+.capabilities-art .ribbon {
+  position: static;
+  margin-top: 12px;
+  text-align: right;
+}
+
+/* Botão único centralizado para os cards */
+.cards-unified-cta {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cards-unified-cta .cta-note {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+/* Seção Especialistas (dupla de psicólogos) */
+.specialists {
+  padding: 96px 0;
+  border-top: 1px solid var(--line);
+}
+
+.specialists-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.specialists-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.specialist-card {
+  background: var(--bone);
+  border: 1px solid var(--line);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  transition: border-color 0.2s ease, transform 0.25s ease;
+}
+
+.specialist-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.specialist-photo {
+  position: relative;
+  border: 1px solid var(--line);
+  background: var(--paper-dark);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.specialist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.specialist-crp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 8px;
+}
+
+.specialist-info h3 {
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.specialist-info .bio {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+
+.specialist-credentials {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  margin-bottom: 16px;
+}
+
+.specialist-credentials li {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-mute);
+  padding-left: 14px;
+  position: relative;
+}
+
+.specialist-credentials li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--coral);
+}
+
+.specialist-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.specialist-tags span {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+
+/* Etapas do método sem imagens externas pesadas — numeração editorial limpa */
+.method-step .step-badge {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  color: var(--ink-mute);
+  background: var(--bone);
+}
+
+/* Caixa editorial do CTA final */
+.cta-summary-box {
+  background: var(--bone);
+  border: 1px solid var(--line);
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.cta-summary-box .box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.cta-summary-box ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.cta-summary-box li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.cta-summary-box li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cta-summary-box li strong {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* Toast sutil quando o usuário clica no botão de checkout ainda com placeholder */
+.checkout-notice {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  max-width: 380px;
+  padding: 16px 18px;
+  background: var(--ink);
+  color: var(--bone);
+  border: 1px solid rgba(247, 241, 222, 0.22);
+  box-shadow: 0 20px 44px -12px rgba(21, 20, 15, 0.35);
+  font-size: 13.5px;
+  line-height: 1.45;
+  display: none;
+}
+
+.checkout-notice.is-visible {
+  display: block !important;
+}
+
+.checkout-notice strong {
+  color: var(--coral-soft);
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .specialists-head,
+  .specialists-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  #primary-nav:not(.is-open) {
+    display: none;
+  }
+
+  #primary-nav.is-open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 24px;
+    z-index: 60;
+  }
+
+  #primary-nav.is-open .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .specialist-card {
+    grid-template-columns: 1fr;
+  }
+
+  .specialist-photo {
+    max-width: 240px;
+  }
+
+  .hero-art {
+    padding: 36px 14px 16px;
+  }
+
+  .hero-art .index {
+    position: static;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .hero-art .annot-bl,
+  .hero-art .annot-br {
+    display: none;
+  }
+
+  .duo-frame {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .checkout-notice {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-side {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+}
