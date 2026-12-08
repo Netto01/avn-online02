@@ -456,41 +456,119 @@ html {
   }
 }
 
+/* CTA exclusivo do menu mobile */
+.nav-mobile-cta-item {
+  display: none;
+}
+
 @media (max-width: 980px) {
-  #primary-nav:not(.is-open) {
-    display: none;
+  header.nav #primary-nav:not(.is-open) {
+    display: none !important;
   }
 
-  #primary-nav.is-open {
-    display: block;
+  header.nav #primary-nav.is-open {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
-    padding: 16px 24px;
+    padding: 18px 24px 24px;
     z-index: 60;
+    box-shadow: 0 20px 40px -20px rgba(21, 20, 15, 0.22);
   }
 
-  #primary-nav.is-open .nav-links {
+  header.nav #primary-nav.is-open .nav-links {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  header.nav #primary-nav.is-open .nav-links a {
+    display: block;
+    padding: 6px 0;
+  }
+
+  header.nav #primary-nav.is-open .nav-mobile-cta-item {
+    display: block;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  header.nav #primary-nav.is-open .nav-mobile-cta-item .btn {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 18px;
+  }
+
+  .capabilities-art,
+  .capabilities-art .clinical-plate {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .about,
+  .capabilities,
+  .specialists,
+  .method,
+  .faq,
+  .cta {
+    padding: 56px 0;
+  }
+
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero h1.display {
+    font-size: clamp(32px, 9.2vw, 46px);
+    line-height: 1.05;
+  }
+
+  .hero-foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 6px;
+  }
+
+  .cards,
+  .method-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .clinical-plate {
+    padding: 20px;
+  }
+
+  .sec-rule {
+    font-size: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 }
 
 @media (max-width: 720px) {
   .specialist-card {
     grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 18px;
   }
 
   .specialist-photo {
-    max-width: 240px;
+    max-width: 220px;
   }
 
   .hero-art {
-    padding: 36px 14px 16px;
+    padding: 34px 12px 14px;
   }
 
   .hero-art .index {
@@ -498,6 +576,7 @@ html {
     margin-top: 12px;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 8px;
   }
 
   .hero-art .annot-bl,
@@ -507,8 +586,23 @@ html {
 
   .duo-frame {
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 10px;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .duo-portrait figcaption {
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    padding: 6px 8px;
+  }
+
+  .duo-portrait figcaption strong {
+    font-size: 10.5px;
+  }
+
+  .duo-portrait figcaption span {
+    font-size: 9px;
   }
 
   .checkout-notice {
@@ -520,12 +614,69 @@ html {
 }
 
 @media (max-width: 640px) {
+  .topbar {
+    padding: 8px 0;
+  }
+
+  .topbar-inner {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
   .nav-side {
     display: none;
   }
 
+  .nav-inner {
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .brand-mark {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 16px !important;
+  }
+
   .brand-name {
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.2;
+  }
+
+  .hero-actions .btn,
+  .cards-unified-cta .btn,
+  .cta-actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .cards-unified-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-inner .right {
+    display: none;
+  }
+
+  .hero-stats {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+
+  .cta-summary-box {
+    padding: 20px;
+  }
+
+  .cta-summary-box li {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cta-summary-box li strong {
+    text-align: left;
   }
 }
